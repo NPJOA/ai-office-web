@@ -444,7 +444,11 @@ h1 .title-logos img { width: 26px; height: 26px; display: block; }
 #login-gate h1 .title-logos img { width: 34px; height: 34px; }
 @media (max-width: 480px) { header h1 .title-logos img { width: 22px; height: 22px; } }
 /* 채팅 영역 높이 조절 */
-#upper-pane { flex: none; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+/* 위쪽 패널은 줄어들 수 있고(0 1 auto) 안에서 스크롤, 채팅이 남은 높이를 차지 */
+#upper-pane { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+#upper-pane > * { flex: none; }
+#feed { flex: 1 1 auto; min-height: 0; }
+#room > *:not(#upper-pane):not(#feed) { flex: none; }
 #chat-resizer { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; height: 24px; margin: 2px 12px 0; border-radius: 999px; color: #69728A; font-size: 11px; font-weight: 700; cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
 #chat-resizer:hover, #chat-resizer:focus-visible, body.chat-resizing #chat-resizer { background: #EEF2FF; color: #141B3C; outline: none; }
 #chat-resizer .chat-resizer-grip { width: 44px; height: 5px; border-radius: 999px; background: #C7CEDE; }
