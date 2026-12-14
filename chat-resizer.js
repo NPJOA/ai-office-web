@@ -40,7 +40,7 @@
     var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) {}
     if (saved !== null && saved !== '' && isFinite(Number(saved))) apply(Number(saved), false);
-    else { pane.scrollTop = pane.scrollHeight; syncAria(); }
+    else syncAria();
   }
   restore();
   if ('IntersectionObserver' in window) {
