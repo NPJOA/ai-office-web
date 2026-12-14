@@ -23,6 +23,8 @@
   function apply(height, save) {
     var clamped = Math.min(Math.max(0, height), maxPaneHeight());
     pane.style.height = clamped + 'px';
+    // 위쪽 패널이 위로 밀려 올라가며 스크롤돼 핸들 바로 위 설정 영역이 잘리지 않게 합니다.
+    pane.scrollTop = pane.scrollHeight;
     syncAria();
     if (save) {
       try { localStorage.setItem(KEY, String(Math.round(clamped))); } catch (e) {}
@@ -38,7 +40,7 @@
     var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) {}
     if (saved !== null && saved !== '' && isFinite(Number(saved))) apply(Number(saved), false);
-    else syncAria();
+    else { pane.scrollTop = pane.scrollHeight; syncAria(); }
   }
   restore();
   if ('IntersectionObserver' in window) {
@@ -89,6 +91,7 @@
   // 두 번 클릭하면 기본 높이로 되돌립니다.
   handle.addEventListener('dblclick', function () {
     pane.style.height = '';
+    pane.scrollTop = pane.scrollHeight;
     try { localStorage.removeItem(KEY); } catch (e) {}
     syncAria();
   });
